@@ -24,6 +24,30 @@
           "value": "对每个素数幂维数，确定自正交加性码之间的保重量映射在论文指定的坐标群下首次无法扩张的长度。"
         }
       },
+      "review": {
+        "boundary_cases": "The prime cases split at three, the proper extensions start at degree two, and only positive lengths enter leastness.",
+        "correspondence": {
+          "conclusion": "Each exact value requires failure at the chosen length and extension for every eligible map at every shorter positive length.",
+          "correspondence": "The frozen English definitions, decoded Chinese translation and Lean clauses agree on the field, codes, maps and least positive failure.",
+          "definitions": "Pages five and six supply the label plane, prime-field additivity, trace-symplectic pairing, Hamming weight and symplectic monomial coordinate action.",
+          "hypotheses": "Both additive codes are trace-symplectically self-orthogonal and the additive bijection preserves the weight of every word.",
+          "reviewer": "site-review-w5N7Oz4du2dEjmP3CVsc5edAuZ_lo_zBTQ3JMf5yzFo",
+          "scope": "This is the symplectic coordinate group of the paper and includes codes with identically zero coordinates. The paper separately asks about full support.",
+          "source_statement": "Page twelve, open problems item two, first question, asks for the minimum counterexample length for every prime power."
+        },
+        "dependencies": "Mathlib supplies the field, additive subgroup, additive equivalence, coordinate permutation, cardinality and order predicate.",
+        "domains": "The prime characteristic and positive field degree range over every finite field size. Coordinate labels are pairs of field elements.",
+        "evidence": {
+          "audit_sha256": "28a296a2eb3daf65698b4b6e1cb5edae314143f0bfcec5ae37616eb6d5078055",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3cd3dd883c5cc4781af4bca9cbf5f052c2f58f1efd263be6898fb724fab7f1b8"
+        },
+        "nonvacuity": "The paper exhibits counterexamples at a general upper bound and proves the binary minimum. The remaining numerical cases carry separate exactness obligations.",
+        "preparer": "site-publication-e974181167e2680fa970d0385944966c64319eb6",
+        "reviewer": "site-review-w5N7Oz4du2dEjmP3CVsc5edAuZ_lo_zBTQ3JMf5yzFo",
+        "source_sha256": "d3948ff8965625f7f4c66a2fe2dcec015588500c824560271ec988e4d88b931f",
+        "target_digest": "5c249fcc7c5284e5b6c3550231435ca8ed98eaeaa89d4f5646b19255018fb8d9"
+      },
       "source": {
         "authors": [
           "Ali Assem Mahmoud"
@@ -34,7 +58,7 @@
         "revision": "e974181167e2680fa970d0385944966c64319eb6",
         "sha256": "d3948ff8965625f7f4c66a2fe2dcec015588500c824560271ec988e4d88b931f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5c249fcc7c5284e5b6c3550231435ca8ed98eaeaa89d4f5646b19255018fb8d9"
     }
   }
