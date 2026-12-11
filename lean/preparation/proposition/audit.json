@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree one gives all prime fields and greater degrees give proper extensions. Positive word length is imposed in the failure set.",
+      "clause": "field-and-code-domain",
+      "conclusion": "The field, label plane and word space supply the domain of the general minimum question.",
+      "definitions": "Labels are pairs over the chosen field. Additive subgroups of the word space are exactly prime-field linear subspaces.",
+      "dependencies": "GaloisField provides the field, while products, coordinate functions and AddSubgroup provide words and code domains.",
+      "hypotheses": "Primality determines the characteristic and a positive degree gives a field of the required cardinality.",
+      "nonvacuity": "The domain includes the binary prime field and every larger field size of prime-power order.",
+      "quantifiers": "The outer binders run over every prime and every positive extension degree, giving all prime-power field sizes.",
+      "scope_and_credit": "Mahmoud specifies the label alphabet and prime-field additivity in Section Two point One on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree one the trace is the identity. A zero coordinate contributes zero to the sum.",
+      "clause": "trace-and-self-orthogonality",
+      "conclusion": "Every tested pairing must vanish, which expresses containment of the code in its trace-symplectic orthogonal complement.",
+      "definitions": "The field trace is evaluated on the sum of the coordinate determinants with the first word in the first slot.",
+      "dependencies": "The Frobenius sum represents the trace in the extension field. Vanishing is equivalent to vanishing in the prime field.",
+      "hypotheses": "The codewords are in the same code, and the field has a prime characteristic and positive extension degree.",
+      "nonvacuity": "The zero code and codes supported on an isotropic coordinate line meet the hypothesis.",
+      "quantifiers": "The self-orthogonality test ranges over every ordered pair of words in an individual code.",
+      "scope_and_credit": "The pairing on page five is the pairing used by the self-orthogonality hypothesis in the extension property on page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero word has weight zero, and a coordinate vanishing throughout a code remains admissible.",
+      "clause": "additive-weight-isometry",
+      "conclusion": "The property requires a monomial extension for every map satisfying these pointwise assumptions.",
+      "definitions": "The cardinality of the subtype of nonzero labels counts Hamming weight. Additive equivalence supplies both additivity and bijectivity.",
+      "dependencies": "Finite coordinates make the cardinality finite. The subgroup types supply the domain and codomain of the equivalence.",
+      "hypotheses": "Both codes must be self-orthogonal and each image word must have the same weight as its source word.",
+      "nonvacuity": "Every identity map of an eligible code is a weight-preserving additive bijection, and the source furnishes counterexamples between different codes.",
+      "quantifiers": "The extension property quantifies over all ordered pairs of eligible codes and all additive equivalences, testing weight for every source word.",
+      "scope_and_credit": "Mahmoud defines weight on page five and the map quantifiers in Definition Two point Three on page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the permutation is the identity. The coordinate matrix must still have determinant one.",
+      "clause": "symplectic-coordinate-action",
+      "conclusion": "The ambient map agrees coordinate by coordinate with the given bijection on the entire source code.",
+      "definitions": "A determinant-one matrix over the field is a symplectic map on the two-dimensional label plane.",
+      "dependencies": "The two component equations implement matrix multiplication. The determinant constraint ensures invertibility and preservation of the symplectic form.",
+      "hypotheses": "At each output coordinate the corresponding matrix acts on the source label selected by the inverse permutation.",
+      "nonvacuity": "The identity permutation with identity matrices furnishes a concrete extension for identity maps.",
+      "quantifiers": "A single permutation and family of matrices must work for every source word and every output coordinate.",
+      "scope_and_credit": "Definition Two point One specifies the symplectic group. Its parenthetical remark discusses a larger group of additive coordinate maps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is outside the length set. At one the lower-bound test has no shorter positive input and a failure witness is still required.",
+      "clause": "positive-minimum-and-witness",
+      "conclusion": "There is a failure at the claimed length, and the extension property holds at every strictly shorter positive length.",
+      "definitions": "Classically the negation of universal extension asserts a pair of admissible codes and an admissible isometry without an extension.",
+      "dependencies": "The order predicate IsLeast supplies both membership in the positive failure set and the bound against every member.",
+      "hypotheses": "Membership in the failure set requires a strictly positive length and failure for the same alphabet, code class and coordinate group.",
+      "nonvacuity": "The published general upper bound exhibits a finite failure length in every prime-power dimension. The sharper attainment remains an obligation.",
+      "quantifiers": "Leastness compares the claimed length with every positive length for which the extension property fails.",
+      "scope_and_credit": "The first question of item two asks for this minimum for all codes. The paper separately asks for full-support minima.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The binary case agrees with the published minimum. Degree two is the first proper extension degree, and five is the first prime above three.",
+      "clause": "piecewise-exact-answer",
+      "conclusion": "Each proposed number must be the actual first positive length where the extension property fails.",
+      "definitions": "The conditional gives three for the prime fields of size two or three, two for the other prime fields, and one for proper extensions.",
+      "dependencies": "The prime and degree hypotheses translate the nested conditional into the three displayed cases, and IsLeast tests the resulting length.",
+      "hypotheses": "Primality makes the branches at most three and at least five exhaustive for degree one. Positive degree gives the complementary branch above one.",
+      "nonvacuity": "The source proves the binary case and the general upper bound. The remaining exact values all carry the existence and lower-bound obligations.",
+      "quantifiers": "The numerical answer covers every prime characteristic and every positive extension degree.",
+      "scope_and_credit": "Mahmoud posed the question and established the binary value. The remaining proposed exact values come from the submission derivation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3cd3dd883c5cc4781af4bca9cbf5f052c2f58f1efd263be6898fb724fab7f1b8",
+  "repository": "lean4human/L4H-20261211-223400-ECB9-MahmoudQuantumExtensionExactMinimumLength",
+  "reviewer_operation": "site-review-w5N7Oz4du2dEjmP3CVsc5edAuZ_lo_zBTQ3JMf5yzFo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first question of item two asks for the exact least counterexample length for general prime-power dimension. Each frozen clause accounts for the domain, pairing, weight, admissible isometries, coordinate group or exact answer. The three branches cover every field size and each requires attainment and a lower bound. The paper proves the binary branch and separately asks for full-support minima.",
+  "source_digest": "d3948ff8965625f7f4c66a2fe2dcec015588500c824560271ec988e4d88b931f",
+  "target_id": "proposition"
+}

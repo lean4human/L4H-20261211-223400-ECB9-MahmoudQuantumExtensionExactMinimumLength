@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $q=p^m$, where $p$ is prime and $m\\geq 1$, and put $A_q=\\mathbb F_q^2$. Additive codes are $\\mathbb F_p$-linear subspaces of $A_q^n$.",
+      "id": "field-and-code-domain",
+      "lean_fragment": "∀ (p : ℕ) (prime : Nat.Prime p) (degree : ℕ), 0 < degree →\n    letI : Fact (Nat.Prime p) := ⟨prime⟩\n    let F := GaloisField p degree\n    let Label := F × F\n    let Word := fun n : ℕ => Fin n → Label",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $u=((a_i,b_i))_{i=1}^n$ and $v=((a_i',b_i'))_{i=1}^n$, the trace-symplectic pairing is\n$$\n\\langle u,v\\rangle=\\operatorname{Tr}_{\\mathbb F_q/\\mathbb F_p}\\!\\left(\\sum_{i=1}^n(a_i b_i'-a_i'b_i)\\right).\n$$\nA code is self-orthogonal when that pairing vanishes for every pair of its words.",
+      "id": "trace-and-self-orthogonality",
+      "lean_fragment": "    let traceToPrimeField := fun x : F =>\n      Finset.sum (Finset.range degree) (fun j => x ^ (p ^ j))\n    let selfOrthogonal := fun {n : ℕ} (C : AddSubgroup (Word n)) =>\n      ∀ u v : C,\n        traceToPrimeField (Finset.sum (Finset.univ : Finset (Fin n)) (fun i =>\n          (u.val i).1 * (v.val i).2 - (v.val i).1 * (u.val i).2)) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A counterexample at length $n$ consists of two trace-symplectically self-orthogonal additive codes $C,D\\leq A_q^n$ and an additive bijection $f:C\\to D$ that satisfies $\\operatorname{wt}(f(u))=\\operatorname{wt}(u)$ for every $u\\in C$ and has no monomial extension as defined below.",
+      "id": "additive-weight-isometry",
+      "lean_fragment": "    let weight := fun {n : ℕ} (u : Word n) =>\n      Nat.card {i : Fin n // u i ≠ 0}\n    let monomialExtension :=\n      fun {n : ℕ} {C D : AddSubgroup (Word n)} (f : C ≃+ D) =>\n        ∃ (π : Equiv.Perm (Fin n)) (a b c d : Fin n → F),\n          (∀ i, a i * d i - b i * c i = 1) ∧\n          ∀ (u : C) (i : Fin n),\n            let v := u.val (π.symm i)\n            (f u).val i = (a i * v.1 + b i * v.2, c i * v.1 + d i * v.2)\n    let qep := fun n : ℕ =>\n      ∀ (C D : AddSubgroup (Word n)), selfOrthogonal C → selfOrthogonal D →\n        ∀ f : C ≃+ D,\n          (∀ u : C, weight (f u).val = weight u.val) → monomialExtension f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A monomial extension of $f$ consists of a permutation $\\pi$ of the $n$ coordinates and matrices $\\tau_i\\in\\operatorname{SL}(2,\\mathbb F_q)=\\operatorname{Sp}(2,q)$ for all $i$, with $(f(u))_i=\\tau_i u_{\\pi^{-1}(i)}$ for every $u\\in C$ and every coordinate $i$.",
+      "id": "symplectic-coordinate-action",
+      "lean_fragment": "    let monomialExtension :=\n      fun {n : ℕ} {C D : AddSubgroup (Word n)} (f : C ≃+ D) =>\n        ∃ (π : Equiv.Perm (Fin n)) (a b c d : Fin n → F),\n          (∀ i, a i * d i - b i * c i = 1) ∧\n          ∀ (u : C) (i : Fin n),\n            let v := u.val (π.symm i)\n            (f u).val i = (a i * v.1 + b i * v.2, c i * v.1 + d i * v.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each claimed least length requires a counterexample at that length and extension for every eligible isometry at every shorter positive length.",
+      "id": "positive-minimum-and-witness",
+      "lean_fragment": "    let qep := fun n : ℕ =>\n      ∀ (C D : AddSubgroup (Word n)), selfOrthogonal C → selfOrthogonal D →\n        ∀ f : C ≃+ D,\n          (∀ u : C, weight (f u).val = weight u.val) → monomialExtension f\n    let minimumLength := if degree = 1 then (if p ≤ 3 then 3 else 2) else 1\n    IsLeast {n : ℕ | 0 < n ∧ ¬ qep n} minimumLength",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the following explicit answer for $q=p^m$, with $p$ prime and $m\\geq 1$.\n$$\nn_{\\min}(p^m)=\n\\begin{cases}\n1 & \\text{if } m>1,\\\\\n3 & \\text{if } m=1 \\text{ and } p\\in\\{2,3\\},\\\\\n2 & \\text{if } m=1 \\text{ and } p\\geq 5.\n\\end{cases}\n$$",
+      "id": "piecewise-exact-answer",
+      "lean_fragment": "    let minimumLength := if degree = 1 then (if p ≤ 3 then 3 else 2) else 1\n    IsLeast {n : ℕ | 0 < n ∧ ¬ qep n} minimumLength",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e974181167e2680fa970d0385944966c64319eb6",
+  "reading": {
+    "en": {
+      "contribution": "The formal target gives an exact length in every prime power dimension, requiring a counterexample at that length and an extension for every eligible isometry at every shorter positive length.",
+      "credit": "Ali Assem Mahmoud posed the determination question, gave a general upper bound and proved the binary minimum. The paper credits Gluesing-Luerssen and Pllaha for the earlier qualitative question and Dyshko for the antecedent additive code construction. The submission derives the proposed exact values beyond the binary case.",
+      "motivation": "The first length at which extension fails measures the obstruction to extending weight preserving maps of self orthogonal additive stabilizer codes in each finite field dimension.",
+      "statement": "For each prime power $q$, determine the least positive length $n$ at which the quantum MacWilliams extension property fails for the coordinate group $\\operatorname{Sp}(2,q)$ in Mahmoud's definition.\n\nA counterexample at length $n$ consists of two trace-symplectically self-orthogonal additive codes $C,D\\leq A_q^n$ and an additive bijection $f:C\\to D$ that satisfies $\\operatorname{wt}(f(u))=\\operatorname{wt}(u)$ for every $u\\in C$ and has no monomial extension as defined below. All such codes are eligible, including codes with identically zero coordinates.\n\nProve the following explicit answer for $q=p^m$, with $p$ prime and $m\\geq 1$.\n$$\nn_{\\min}(p^m)=\n\\begin{cases}\n1 & \\text{if } m>1,\\\\\n3 & \\text{if } m=1 \\text{ and } p\\in\\{2,3\\},\\\\\n2 & \\text{if } m=1 \\text{ and } p\\geq 5.\n\\end{cases}\n$$\nEach claimed least length requires a counterexample at that length and extension for every eligible isometry at every shorter positive length.",
+      "title": "Least counterexample length for the quantum MacWilliams extension property"
+    },
+    "zh": {
+      "contribution": "形式化目标对每个素数幂维数给出精确长度，要求在该长度存在反例，并要求每个更短正长度上的所有合格等距映射均可扩张。",
+      "credit": "Ali Assem Mahmoud 提出精确最小长度问题，给出一般上界并证明二元最小长度。论文将更早的定性扩张问题归于 Gluesing-Luerssen 与 Pllaha，将先行的加性码反例构造归于 Dyshko。二元情形以外的候选精确值由本次提交推导。",
+      "motivation": "最小反例长度衡量在每个有限域维数上，自正交加性稳定子码之间的保重量映射最早何时无法按论文指定的坐标群扩张。",
+      "statement": "对每个素数幂 $q$，确定按 Mahmoud 的定义以 $\\operatorname{Sp}(2,q)$ 为坐标群时，量子 MacWilliams 扩张性质失效的最小正长度 $n$。\n\n长度为 $n$ 的反例由两个关于迹辛配对自正交的加性码 $C,D\\leq A_q^n$ 和一个加性双射 $f:C\\to D$ 组成。对每个 $u\\in C$ 都有 $\\operatorname{wt}(f(u))=\\operatorname{wt}(u)$，且 $f$ 无法扩张为下文定义的单项变换。量词涵盖所有此类码，包括有恒零坐标的码。\n\n对素数 $p$ 和 $m\\geq 1$，证明 $q=p^m$ 时的精确值为\n$$\nn_{\\min}(p^m)=\n\\begin{cases}\n1 & m>1,\\\\\n3 & m=1 \\text{ 且 } p\\in\\{2,3\\},\\\\\n2 & m=1 \\text{ 且 } p\\geq 5.\n\\end{cases}\n$$\n每个最小值都要求在该长度存在反例，且在每个更短的正长度上，所有符合条件的等距映射均可扩张。",
+      "title": "量子 MacWilliams 扩张性质的最小反例长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-223400-ECB9-MahmoudQuantumExtensionExactMinimumLength",
+  "review_scope": {
+    "boundary_cases": "The prime cases split at three, the proper extensions start at degree two, and only positive lengths enter leastness.",
+    "correspondence": {
+      "conclusion": "Each exact value requires failure at the chosen length and extension for every eligible map at every shorter positive length.",
+      "correspondence": "The frozen English definitions, decoded Chinese translation and Lean clauses agree on the field, codes, maps and least positive failure.",
+      "definitions": "Pages five and six supply the label plane, prime-field additivity, trace-symplectic pairing, Hamming weight and symplectic monomial coordinate action.",
+      "hypotheses": "Both additive codes are trace-symplectically self-orthogonal and the additive bijection preserves the weight of every word.",
+      "reviewer": "site-review-w5N7Oz4du2dEjmP3CVsc5edAuZ_lo_zBTQ3JMf5yzFo",
+      "scope": "This is the symplectic coordinate group of the paper and includes codes with identically zero coordinates. The paper separately asks about full support.",
+      "source_statement": "Page twelve, open problems item two, first question, asks for the minimum counterexample length for every prime power."
+    },
+    "dependencies": "Mathlib supplies the field, additive subgroup, additive equivalence, coordinate permutation, cardinality and order predicate.",
+    "domains": "The prime characteristic and positive field degree range over every finite field size. Coordinate labels are pairs of field elements.",
+    "nonvacuity": "The paper exhibits counterexamples at a general upper bound and proves the binary minimum. The remaining numerical cases carry separate exactness obligations.",
+    "preparer": "site-publication-e974181167e2680fa970d0385944966c64319eb6",
+    "reviewer": "site-review-w5N7Oz4du2dEjmP3CVsc5edAuZ_lo_zBTQ3JMf5yzFo",
+    "source_sha256": "d3948ff8965625f7f4c66a2fe2dcec015588500c824560271ec988e4d88b931f",
+    "target_digest": "5c249fcc7c5284e5b6c3550231435ca8ed98eaeaa89d4f5646b19255018fb8d9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ali Assem Mahmoud"
+    ],
+    "locator": "Page twelve, the opening question in item two of the open problems subsection of the discussion",
+    "path": "README.md",
+    "prior_credit": "Ali Assem Mahmoud posed the determination problem and proved the binary case. The paper credits Gluesing-Luerssen and Pllaha for the earlier extension question and Dyshko for the antecedent construction. The other exact values in the formal target were derived for this submission.",
+    "revision": "e974181167e2680fa970d0385944966c64319eb6",
+    "sha256": "d3948ff8965625f7f4c66a2fe2dcec015588500c824560271ec988e4d88b931f"
+  },
+  "source_digest": "d3948ff8965625f7f4c66a2fe2dcec015588500c824560271ec988e4d88b931f",
+  "sources": {
+    "README.md": {
+      "sha256": "d3948ff8965625f7f4c66a2fe2dcec015588500c824560271ec988e4d88b931f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) (prime : Nat.Prime p) (degree : ℕ), 0 < degree →\n    letI : Fact (Nat.Prime p) := ⟨prime⟩\n    let F := GaloisField p degree\n    let Label := F × F\n    let Word := fun n : ℕ => Fin n → Label\n    let traceToPrimeField := fun x : F =>\n      Finset.sum (Finset.range degree) (fun j => x ^ (p ^ j))\n    let selfOrthogonal := fun {n : ℕ} (C : AddSubgroup (Word n)) =>\n      ∀ u v : C,\n        traceToPrimeField (Finset.sum (Finset.univ : Finset (Fin n)) (fun i =>\n          (u.val i).1 * (v.val i).2 - (v.val i).1 * (u.val i).2)) = 0\n    let weight := fun {n : ℕ} (u : Word n) =>\n      Nat.card {i : Fin n // u i ≠ 0}\n    let monomialExtension :=\n      fun {n : ℕ} {C D : AddSubgroup (Word n)} (f : C ≃+ D) =>\n        ∃ (π : Equiv.Perm (Fin n)) (a b c d : Fin n → F),\n          (∀ i, a i * d i - b i * c i = 1) ∧\n          ∀ (u : C) (i : Fin n),\n            let v := u.val (π.symm i)\n            (f u).val i = (a i * v.1 + b i * v.2, c i * v.1 + d i * v.2)\n    let qep := fun n : ℕ =>\n      ∀ (C D : AddSubgroup (Word n)), selfOrthogonal C → selfOrthogonal D →\n        ∀ f : C ≃+ D,\n          (∀ u : C, weight (f u).val = weight u.val) → monomialExtension f\n    let minimumLength := if degree = 1 then (if p ≤ 3 then 3 else 2) else 1\n    IsLeast {n : ℕ | 0 < n ∧ ¬ qep n} minimumLength\n",
+    "state": "preparing",
+    "target_digest": "5c249fcc7c5284e5b6c3550231435ca8ed98eaeaa89d4f5646b19255018fb8d9"
+  },
+  "target_id": "proposition"
+}
