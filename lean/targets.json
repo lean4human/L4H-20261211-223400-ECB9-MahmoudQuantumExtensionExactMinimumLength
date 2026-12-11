@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-223400-ECB9-MahmoudQuantumExtensionExactMinimumLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each prime power $q$, determine the least positive length $n$ at which the quantum MacWilliams extension property fails for the coordinate group $\\operatorname{Sp}(2,q)$ in Mahmoud's definition.\n\nA counterexample at length $n$ consists of two trace-symplectically self-orthogonal additive codes $C,D\\leq A_q^n$ and an additive bijection $f:C\\to D$ that satisfies $\\operatorname{wt}(f(u))=\\operatorname{wt}(u)$ for every $u\\in C$ and has no monomial extension as defined below. All such codes are eligible, including codes with identically zero coordinates.\n\nProve the following explicit answer for $q=p^m$, with $p$ prime and $m\\geq 1$.\n$$\nn_{\\min}(p^m)=\n\\begin{cases}\n1 & \\text{if } m>1,\\\\\n3 & \\text{if } m=1 \\text{ and } p\\in\\{2,3\\},\\\\\n2 & \\text{if } m=1 \\text{ and } p\\geq 5.\n\\end{cases}\n$$\nEach claimed least length requires a counterexample at that length and extension for every eligible isometry at every shorter positive length.",
+          "title": "Least counterexample length for the quantum MacWilliams extension property",
+          "value": "Determines exactly when weight-preserving maps of self-orthogonal additive codes first fail to extend under the paper's coordinate group in every prime-power dimension."
+        },
+        "zh": {
+          "statement": "对每个素数幂 $q$，确定按 Mahmoud 的定义以 $\\operatorname{Sp}(2,q)$ 为坐标群时，量子 MacWilliams 扩张性质失效的最小正长度 $n$。\n\n长度为 $n$ 的反例由两个关于迹辛配对自正交的加性码 $C,D\\leq A_q^n$ 和一个加性双射 $f:C\\to D$ 组成。对每个 $u\\in C$ 都有 $\\operatorname{wt}(f(u))=\\operatorname{wt}(u)$，且 $f$ 无法扩张为下文定义的单项变换。量词涵盖所有此类码，包括有恒零坐标的码。\n\n对素数 $p$ 和 $m\\geq 1$，证明 $q=p^m$ 时的精确值为\n$$\nn_{\\min}(p^m)=\n\\begin{cases}\n1 & m>1,\\\\\n3 & m=1 \\text{ 且 } p\\in\\{2,3\\},\\\\\n2 & m=1 \\text{ 且 } p\\geq 5.\n\\end{cases}\n$$\n每个最小值都要求在该长度存在反例，且在每个更短的正长度上，所有符合条件的等距映射均可扩张。",
+          "title": "量子 MacWilliams 扩张性质的最小反例长度",
+          "value": "对每个素数幂维数，确定自正交加性码之间的保重量映射在论文指定的坐标群下首次无法扩张的长度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ali Assem Mahmoud"
+        ],
+        "locator": "Page twelve, the opening question in item two of the open problems subsection of the discussion",
+        "path": "README.md",
+        "prior_credit": "Ali Assem Mahmoud posed the determination problem and proved the binary case. The paper credits Gluesing-Luerssen and Pllaha for the earlier extension question and Dyshko for the antecedent construction. The other exact values in the formal target were derived for this submission.",
+        "revision": "e974181167e2680fa970d0385944966c64319eb6",
+        "sha256": "d3948ff8965625f7f4c66a2fe2dcec015588500c824560271ec988e4d88b931f"
+      },
+      "state": "preparing",
+      "target_digest": "5c249fcc7c5284e5b6c3550231435ca8ed98eaeaa89d4f5646b19255018fb8d9"
+    }
+  }
 }
